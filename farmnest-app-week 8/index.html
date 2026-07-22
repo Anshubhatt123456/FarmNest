@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FarmNest — Fresh, Local, Direct From the Field</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span><i class="fa-solid fa-cloud-sun"></i> Kathmandu, today's picks are on the truck by 6am</span>
+    <span class="topbar-right">Selling on FarmNest? <a href="#" data-nav="page-sell">List a harvest &rarr;</a></span>
+  </div>
+</div>
+
+<!-- ============== NAV ============== -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#" data-nav="page-home">
+      <span class="brand-mark">FN</span>
+      <span class="brand-word">FarmNest</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" data-nav="page-home" class="nav-link active">Marketplace</a>
+      <a href="#" data-nav="page-buy" class="nav-link">Buy</a>
+      <a href="#" data-nav="page-sell" class="nav-link">Sell</a>
+      <a href="#" data-nav="page-profile" class="nav-link">Profile</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-ghost" data-nav="page-profile"><i class="fa-regular fa-user"></i></button>
+      <button class="btn-solid" data-nav="page-sell">List your harvest</button>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Farm to doorstep, same morning</span>
+        <h1>Fresh off the<br><em>field</em>, before lunch.</h1>
+        <p class="hero-sub">FarmNest connects kitchens across Nepal directly with the farmers, dairies, and home cooks down the road. No middlemen. No cold storage. Just what's ready today.</p>
+
+        <form class="hero-search" id="heroSearchForm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="homeSearch" placeholder="Search milk, greens, ghee, honey…" />
+          <button type="submit">Search</button>
+        </form>
+
+        <div class="hero-tags">
+          <span>Popular:</span>
+          <button class="tag-pill" data-quicksearch="Milk">Milk</button>
+          <button class="tag-pill" data-quicksearch="Ghee">Ghee</button>
+          <button class="tag-pill" data-quicksearch="Apples">Apples</button>
+          <button class="tag-pill" data-quicksearch="Honey">Honey</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo hero-photo-a">
+          <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80" alt="Farm field at sunrise" />
+        </div>
+        <div class="hero-photo hero-photo-b">
+          <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=600&q=80" alt="Crate of fresh vegetables" />
+        </div>
+        <div class="stamp-badge">
+          <svg viewBox="0 0 120 120" class="stamp-ring"><circle cx="60" cy="60" r="52" /></svg>
+          <div class="stamp-text">
+            <strong>520+</strong>
+            <span>local farmers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-band">
+      <div class="stats-band-inner" id="homeStats"></div>
+    </div>
+  </div>
+
+  <!-- Today's harvest ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-label"><i class="fa-solid fa-wheat-awn"></i> Today's harvest</div>
+    <div class="ticker-track" id="homeCategories"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Picked this morning</span>
+        <h2>Featured on the market table</h2>
+      </div>
+      <a href="#" class="section-link" data-nav="page-buy">Browse everything <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="product-grid" id="homeProductGrid"></div>
+  </div>
+
+  <div class="section how-it-works">
+    <span class="eyebrow">How it works</span>
+    <h2>Three stops between the field and your table</h2>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3>A farmer lists it</h3>
+        <p>Growers and home producers post what's ready — this morning's milk, this week's greens, this season's fruit.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-basket-shopping"></i></div>
+        <h3>You order direct</h3>
+        <p>Browse by category or search, see the seller and their rating, and order straight from them — no distributor markup.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3>It arrives that day</h3>
+        <p>Most orders are harvested or made the same morning and delivered locally before anything needs a fridge.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section cta-band">
+    <div class="cta-band-inner">
+      <div>
+        <span class="eyebrow">Have something to sell?</span>
+        <h2>Your harvest belongs on this table too.</h2>
+        <p>Listing takes about two minutes. No stall fees, no commission on your first ten sales.</p>
+      </div>
+      <button class="btn-solid btn-large" data-nav="page-sell">Start selling <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================== SELL ===================== -->
+<section class="page" id="page-sell">
+  <div class="section-narrow-head">
+    <span class="eyebrow">List your harvest</span>
+    <h1>What's ready to sell today?</h1>
+    <p class="hero-sub">Fill in the details on the left — watch your listing take shape on the right.</p>
+  </div>
+
+  <div class="sell-layout">
+    <div class="sell-form-card">
+      <div class="form-group">
+        <label for="sellName">Product name</label>
+        <input type="text" id="sellName" placeholder="e.g. Fresh Cow Milk" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sellPrice">Price (Rs.)</label>
+          <input type="number" id="sellPrice" placeholder="e.g. 120" />
+        </div>
+        <div class="form-group">
+          <label for="sellUnit">Per</label>
+          <select id="sellUnit">
+            <option>litre</option>
+            <option>kg</option>
+            <option>dozen</option>
+            <option>piece</option>
+            <option>packet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <div class="category-selector" id="categorySelector">
+          <span class="cat-opt active" data-cat="Dairy"><i class="fa-solid fa-cheese"></i> Dairy</span>
+          <span class="cat-opt" data-cat="Vegetables"><i class="fa-solid fa-carrot"></i> Vegetables</span>
+          <span class="cat-opt" data-cat="Fruits"><i class="fa-solid fa-apple-whole"></i> Fruits</span>
+          <span class="cat-opt" data-cat="Homemade"><i class="fa-solid fa-jar"></i> Homemade</span>
+          <span class="cat-opt" data-cat="Other"><i class="fa-solid fa-leaf"></i> Other</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="sellDesc">Description</label>
+        <textarea id="sellDesc" placeholder="Describe your product — how fresh, how it was made, anything a buyer would want to know."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Product photo</label>
+        <label class="upload-btn" id="uploadBtn" for="sellImageInput">
+          <i class="fa-solid fa-camera"></i>
+          <span id="uploadBtnText">Click to upload an image</span>
+          <input type="file" id="sellImageInput" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <button class="btn-solid btn-large btn-full" id="sellBtn">List product for sale</button>
+    </div>
+
+    <div class="sell-side">
+      <div class="preview-card">
+        <span class="preview-label">Live preview</span>
+        <div class="product-card" id="listingPreview">
+          <div class="product-card-img">
+            <img id="previewImg" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=500&q=80" alt="" />
+            <span class="stamp-mini" id="previewCat">Dairy</span>
+          </div>
+          <div class="product-card-body">
+            <div class="name" id="previewName">Fresh Cow Milk</div>
+            <div class="price"><span id="previewPrice">Rs. 120</span><span class="unit" id="previewUnit">/litre</span></div>
+            <div class="seller-line"><i class="fa-solid fa-user"></i> Ramesh Kumar · Mahendranagar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <h4><i class="fa-solid fa-lightbulb"></i> Seller tips</h4>
+        <ul>
+          <li>Add one clear, well-lit photo — buyers order faster when they can see what they're getting.</li>
+          <li>Be honest about freshness and harvest date.</li>
+          <li>Price close to what your neighbours are charging for the same thing.</li>
+          <li>Reply to questions within the hour when you can.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUY ===================== -->
+<section class="page" id="page-buy">
+  <div class="section-narrow-head">
+    <span class="eyebrow">The market table</span>
+    <h1>Shop what's fresh, direct from your neighbours</h1>
+  </div>
+
+  <div class="buy-layout">
+    <aside class="buy-sidebar">
+      <div class="sidebar-block">
+        <div class="search-bar-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input class="search-bar" type="text" placeholder="Search products…" id="buySearch" />
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <h4>Category</h4>
+        <div class="filter-scroll" id="filterContainer"></div>
+      </div>
+
+      <div class="sidebar-block">
+        <h4>Sort by</h4>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">Recommended</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="rating">Highest rated</option>
+        </select>
+      </div>
+
+      <div class="sidebar-block">
+        <h4>Delivery area</h4>
+        <p class="sidebar-note"><i class="fa-solid fa-location-dot"></i> Showing sellers near Mahendranagar</p>
+      </div>
+    </aside>
+
+    <div class="buy-main">
+      <div class="buy-main-head">
+        <span id="buyResultCount">Showing all listings</span>
+        <div class="view-toggle">
+          <button class="view-btn active" id="viewGridBtn" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+          <button class="view-btn" id="viewListBtn" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+      <div class="buy-list" id="buyList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROFILE ===================== -->
+<section class="page" id="page-profile">
+  <div class="profile-layout">
+    <aside class="profile-sidebar">
+      <div class="profile-card">
+        <img class="profile-avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Profile avatar" />
+        <div class="profile-name">Ramesh Kumar</div>
+        <div class="profile-role"><i class="fa-solid fa-wheat-awn"></i> Farmer &amp; Seller</div>
+        <div class="profile-location"><i class="fa-solid fa-location-dot"></i> Mahendranagar, Nepal</div>
+        <div class="profile-stats" id="profileStats"></div>
+      </div>
+    </aside>
+
+    <div class="profile-main">
+      <section class="settings-block">
+        <h3 class="menu-section-title">Account settings</h3>
+        <div class="menu-list" id="accountMenu"></div>
+      </section>
+
+      <section class="settings-block">
+        <h3 class="menu-section-title">Preferences</h3>
+        <div class="menu-list" id="preferencesMenu"></div>
+      </section>
+
+      <button class="logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+      <div class="version">FarmNest v1.0.0</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">FN</span>
+      <p>FarmNest is a direct marketplace connecting local farmers, dairies and home producers with the kitchens near them. Built in Nepal, for Nepal.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Marketplace</h5>
+      <a href="#" data-nav="page-buy">Browse products</a>
+      <a href="#" data-nav="page-buy">Dairy</a>
+      <a href="#" data-nav="page-buy">Vegetables &amp; fruit</a>
+      <a href="#" data-nav="page-buy">Homemade goods</a>
+    </div>
+    <div class="footer-col">
+      <h5>Selling</h5>
+      <a href="#" data-nav="page-sell">List a product</a>
+      <a href="#">Seller guidelines</a>
+      <a href="#">Pricing &amp; fees</a>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">Help centre</a>
+      <a href="#">Contact us</a>
+      <a href="#">Trust &amp; safety</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 FarmNest. All rights reserved.</span>
+    <div class="footer-socials">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
